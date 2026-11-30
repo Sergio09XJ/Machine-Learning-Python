@@ -1,0 +1,5 @@
+1. ¿Qué sucede durante el Forward Pass?
+2. ¿Qué sucede durante el Backward Pass?
+3. ¿Qué función cumple la regla de la cadena?
+4. ¿Cuál es la diferencia entre calcular gradientes y actualizar parámetros?
+5. ¿Por qué Backpropagation es fundamental para entrenar redes neuronales con varias capas?

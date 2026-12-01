@@ -5,14 +5,14 @@ def funcionPerdida(y, y_sombrero):
     if len(y) != len(y_sombrero):
         raise ValueError("La longitud de las predicciones no coincide la de los targets.")
 
-        suma = 0
-        for i in range(len(y)):
-          suma += ((y[i] - y_sombrero[i]) ** 2)
-        return suma / len(y)
+    suma = 0
+    for i in range(len(y)):
+      suma += ((y[i] - y_sombrero[i]) ** 2)
+    return suma / len(y)
 
 
 # Creación de Backward Pass
-def derivadasMultivariables(y, y_sombrero):
+def derivadaParcialPredicción(y, y_sombrero):
 
     return ((-2 * (y - y_sombrero)) / n )
 

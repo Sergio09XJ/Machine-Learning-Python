@@ -1,5 +1,11 @@
 1. ¿Qué sucede durante el Forward Pass?
+   - Se aplica la función con la combinación lineal del modelo(z) y después la transformada(a) este valor
+   - se pasa a la siguiente neurona hasta llegar a y_sombrero(en la ultima neurona no se aplica la transformada).
 2. ¿Qué sucede durante el Backward Pass?
+   - Se van aplicando las derivadas parciales en cadena para obtener el vector gradiente  
 3. ¿Qué función cumple la regla de la cadena?
+  - Utilizar todos los valores obtenidos en cada capa para obtener el gradiente que nos lleva al descenso de gradiente. 
 4. ¿Cuál es la diferencia entre calcular gradientes y actualizar parámetros?
+  - Calcular los gradientes es el proceso que nos permite obtener los valores(vector gradiente) para actualizar los parámetros.
 5. ¿Por qué Backpropagation es fundamental para entrenar redes neuronales con varias capas?
+-  Permite saber como actualizar las capas ocultas que no tienen el valor final  de forma eficiente. 

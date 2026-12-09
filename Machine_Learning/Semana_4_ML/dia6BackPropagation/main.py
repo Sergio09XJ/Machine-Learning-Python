@@ -1,5 +1,5 @@
-from entrenamiento import funcionPerdida
-from neurona import ReLu, neurona
+from entrenamiento import fordward, backward, desensoGradiente
+
 
 # Datos de entrada de la Neurona: 
 X = [1, 2, 3, 4, 5]
@@ -13,25 +13,24 @@ w_2 = 0.8
 b_2 = 0.1
 
 alpha = 0.01
+epoch = 100
 
-#Aplicación del fordward pass: 
+#Aplicación de la Red neuronal
+def redNeuronal(X, y, w_1, b_1, w_2, b_2, alpha, epoch):
+  gradiente = []
+  lossEvo = []
+  for i in range(epoch): 
+   z_1, a_1, z_2, y_sombrero = fordward(w_1, w_2, b_1, b_2, X)
+   gradiente, loss = backward(z_1, a_1, z_2, y_sombrero, w_1, b_1, w_2, b_2, y, X)
+   lossEvo.append(loss)
+   w_1, b_1, w_2, b_2 = desensoGradiente(w_2, b_2, w_1, b_1, alpha, gradiente)
+   z_1, a_1, z_2, y_sombrero = fordward(w_1, w_2, b_1, b_2, X)
+  return lossEvo, y_sombrero
 
-def fordward(w_1, w_2, b_1, b_2, X):
-  aux = []
-  y_sombrero = []
-  for i in range(2):
-    w = w_1 if i == 0 else w_2
-    b = b_1 if i == 0 else b_2
-    for j in range(len(X)):
-     if i == 0: 
-      aux.append(ReLu(neurona(X[j], w, b)))
-     else: 
-      y_sombrero.append(neurona(aux[j], w, b))
-    
-    
+lossEvo, y_sombrero = redNeuronal(X, y, w_1, b_1, w_2, b_2, alpha, epoch)
+lossEvo = [round(i, 10) for i in lossEvo]
+print(f"La evolución del error es: \n {lossEvo}")
 
-  return y_sombrero
-MSE = funcionPerdida(y, fordward(w_1, w_2, b_1, b_2, X))
-print(f"El MSE de los datos es {MSE}")
-print(f"Comparamos los valores de y y y_sombrero: \n y = {y} \n y_sombrero = {fordward(w_1, w_2, b_1, b_2, X)} ")
+
+
 

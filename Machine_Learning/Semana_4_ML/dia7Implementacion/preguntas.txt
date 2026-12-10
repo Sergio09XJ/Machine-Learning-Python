@@ -1,0 +1,11 @@
+¿Qué sucede cuando inicializas un modelo de regresión lineal?
+
+¿Qué sucede internamente cuando ejecutas model.fit(X, y)?
+
+¿Cómo encuentra tu implementación los valores de \(w\) y \(b\)?
+
+¿Qué diferencia existe entre Gradient Descent y el método de optimización utilizado por LinearRegression()?
+
+¿Qué sucede cuando ejecutas model.predict(X)?
+
+¿Por qué el modelo necesita datos de entrenamiento?

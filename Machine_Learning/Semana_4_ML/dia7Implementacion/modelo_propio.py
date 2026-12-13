@@ -1,15 +1,15 @@
 
 from dataclasses import dataclass, field 
+import numpy as np
 
 @dataclass 
 class RegresionLinealGD: 
-   __w : float
-   __b : float
-   __alpha : float 
-   __epochs : int
+   __w : list[float] = field(default_factory=list)
+   __b : float = 0.0
+   __alpha : float  = 0.01
+   __epochs : int = 2000
   
 
-   """def __post_init__(self):"""
 
 
    @property 
@@ -46,8 +46,9 @@ class RegresionLinealGD:
 
    def ForwardP(X): 
      y_sombrero = []
-     for i in range (len(y)):
-        y_sombrero.append((self.__w * X[i]) + self.__b) 
+     for i in range (len(X)):
+        for j in range(len(X[0])):
+          y_sombrero.append((self.__w[i] * X[i,j]) + self.__b) 
      return y_sombrero
 
 
@@ -68,22 +69,25 @@ class RegresionLinealGD:
   
     gradienteW = 0
     gradienteB = 0
-    for i in range(y_sombrero): 
-      gradienteW += ((y_sombrero[i] - y[i]) * X[i])
+    for i in range(X): 
+      for j in range(X[0]):
+       gradienteW[i] += ((y_sombrero[i] - y[i]) * X[i,j])
       gradienteB += (y_sombrero[i] - y[i])
     return ((2 * gradienteW)/ len(y)), ((2 * gradienteB)/ len(y))
 
 
 
    def GradientDescent(gradienteW, gradienteB):
-      self.__w = self.__w - (gradienteW * self.__alpha)
+      for i in range(len(gradienteW)): 
+       self.__w [i]= self.__w[i] - (gradienteW[i] * self.__alpha)
       self.__b = self.__b - (gradienteB * self.__alpha)
       return self.__w, self.__b
 
 
 
    def Entrenamiento(X, y):
-    for i in range self.__epochs.
+    self.__w = [0.0] * X.shape[1]
+    for i in  self.__epochs:
      y_sombrero = ForwardP(X)
      gradienteW, gradienteB = CálculoGradientes(y, y_sombrero, X)
      GradientDescent(gradienteW, gradienteB)

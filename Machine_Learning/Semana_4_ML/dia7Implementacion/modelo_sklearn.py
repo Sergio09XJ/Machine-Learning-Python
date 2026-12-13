@@ -8,3 +8,4 @@ def entrenamientoSklearn():
 
 def  prediccionSklearn(modelo): 
     return modelo.predict(X)
+

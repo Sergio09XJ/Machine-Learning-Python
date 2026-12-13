@@ -44,16 +44,18 @@ class RegresionLinealGD:
    def type(self, epochsNuevo):
         self.__epochs  = epochsNuevo
 
-   def ForwardP(X): 
+   def ForwardP(self, X): 
      y_sombrero = []
-     for i in range (len(X)):
-        for j in range(len(X[0])):
-          y_sombrero.append((self.__w[i] * X[i,j]) + self.__b) 
+     for i in range(X.shape[0]):
+        suma = self.__b
+        for j in range(X.shape[1]):
+         suma += X[i,j] * self.__w[j] 
+        y_sombrero.append(suma) 
      return y_sombrero
 
 
 
-   def FuncionMSE(y, y_sombrero):
+   def FuncionMSE(self,y, y_sombrero):
     if len(y_sombrero) != len(y): 
       raise Exception("La longitud de X y yo no coinciden. ")
     suma = 0; 
@@ -63,38 +65,44 @@ class RegresionLinealGD:
 
 
 
-   def CálculoGradientes(y, y_sombrero, X):
+   def CálculoGradientes(self, y, y_sombrero, X):
     if len(y_sombrero) != len(y): 
       raise Exception("La longitud de X y yo no coinciden. ")
   
-    gradienteW = 0
-    gradienteB = 0
-    for i in range(X): 
-      for j in range(X[0]):
-       gradienteW[i] += ((y_sombrero[i] - y[i]) * X[i,j])
-      gradienteB += (y_sombrero[i] - y[i])
-    return ((2 * gradienteW)/ len(y)), ((2 * gradienteB)/ len(y))
+    gradienteW = []
+    gradienteB = 0.0
+    
+    for i in range(X.shape[1]):
+      sumaAux = 0.0
+      for j in range(X.shape[0]):
+       sumaAux += ((y_sombrero[j] - y[j]) * X[j,i])
+      gradienteW.append((2 * sumaAux)/ len(y))
+    
+    for j in range(X.shape[0]):
+      gradienteB += (y_sombrero[j] - y[j])
+    return gradienteW, ((2 * gradienteB)/ len(y))
 
 
 
-   def GradientDescent(gradienteW, gradienteB):
-      for i in range(len(gradienteW)): 
-       self.__w [i]= self.__w[i] - (gradienteW[i] * self.__alpha)
-      self.__b = self.__b - (gradienteB * self.__alpha)
-      return self.__w, self.__b
+   def GradientDescent(self, gradienteW, gradienteB):
+       for i in range(len(gradienteW)): 
+        self.__w[i] = self.__w[i] - (gradienteW[i] * self.__alpha)
+       self.__b = self.__b - (gradienteB * self.__alpha)
+       return self.__w, self.__b
 
 
 
-   def Entrenamiento(X, y):
+   def Entrenamiento(self, X, y):
     self.__w = [0.0] * X.shape[1]
-    for i in  self.__epochs:
-     y_sombrero = ForwardP(X)
-     gradienteW, gradienteB = CálculoGradientes(y, y_sombrero, X)
-     GradientDescent(gradienteW, gradienteB)
+    for _ in range(self.__epochs):
+     y_sombrero = self.ForwardP(X)
+     gradienteW, gradienteB = self.CálculoGradientes(y, y_sombrero, X)
+     self.GradientDescent(gradienteW, gradienteB)
+    return y_sombrero
     
 
 
 
-   def Prediccion(X):
-    return ForwardP(X, self.__w, self.__b)
+   def Prediccion(self, X):
+    return self.ForwardP(X)
      

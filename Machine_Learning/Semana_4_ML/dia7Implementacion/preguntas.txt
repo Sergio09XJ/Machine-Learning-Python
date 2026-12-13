@@ -1,11 +1,18 @@
 ¿Qué sucede cuando inicializas un modelo de regresión lineal?
+- Se crea la instancia de la clase; se inicia el entrenamiento, se aplica el fordward que es la función de este modelo.
 
 ¿Qué sucede internamente cuando ejecutas model.fit(X, y)?
+-Se aplica el fordward, se obtiene la predicción inicial, se usa para botener el gradiente y se aplica el gradiente descent modificando los parametros del modelo. 
 
 ¿Cómo encuentra tu implementación los valores de \(w\) y \(b\)?
+- En el entrenamiento, fordward -> obtención de gradientes -> gradiente descent en ciclo, epocas veces. 
 
 ¿Qué diferencia existe entre Gradient Descent y el método de optimización utilizado por LinearRegression()?
+- Gradiente decent usa el gradiente para encontrar el mínimo de la función de predicción para llegar al mínimo error en los parametros. 
+- El método de optimización resuelve el problema de mínimos cuadrados con métodos númericos de álgebra lineal. 
 
 ¿Qué sucede cuando ejecutas model.predict(X)?
+- Una vez que se hizo la predicción los parametros ya estan configuradors para el error mínimo, solo se aplica fordward a los datos a predecir y listo. 
 
 ¿Por qué el modelo necesita datos de entrenamiento?
+- Para modficiar los parámetros del modelo y tener el mínimo error(Los datos de entrenamiento, validación y test deben estar aislados para evitar fugas).

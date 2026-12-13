@@ -59,7 +59,7 @@ class RegresionLinealGD:
     if len(y_sombrero) != len(y): 
       raise Exception("La longitud de X y yo no coinciden. ")
     suma = 0; 
-    for i in range(y_sombrero): 
+    for i in range(len(y_sombrero)): 
       suma += ((y[i] - y_sombrero[i]) ** 2)
     return suma / len(y_sombrero)
 
@@ -94,11 +94,14 @@ class RegresionLinealGD:
 
    def Entrenamiento(self, X, y):
     self.__w = [0.0] * X.shape[1]
+    evoLoss = []
     for _ in range(self.__epochs):
-     y_sombrero = self.ForwardP(X)
-     gradienteW, gradienteB = self.CálculoGradientes(y, y_sombrero, X)
-     self.GradientDescent(gradienteW, gradienteB)
-    return y_sombrero
+      y_sombrero = self.ForwardP(X)
+      evoLoss.append(self.FuncionMSE(y, y_sombrero))
+      gradienteW, gradienteB = self.CálculoGradientes(y, y_sombrero, X)
+      self.GradientDescent(gradienteW, gradienteB)
+    evoLoss.append(self.FuncionMSE(y, y_sombrero))
+    return y_sombrero, evoLoss
     
 
 

@@ -1,0 +1,11 @@
+¿Qué diferencia existe entre fit() y predict()?
+
+¿Qué sucede cuando ejecutas model.score()?
+
+¿Por qué LinearRegression no sirve para este problema de clasificación?
+
+¿Qué diferencias observaste entre los modelos de clasificación?
+
+¿Por qué el rendimiento sobre entrenamiento puede ser diferente al de prueba?
+
+¿Por qué KNN puede verse afectado por la escala de las variables?

@@ -1,11 +1,23 @@
 ¿Qué diferencia existe entre fit() y predict()?
+- Fit permite entrenar al modelo predict hace las predicciones de los datos en base a la modificación de parámetros 
+  que se hizo en fit. 
 
 ¿Qué sucede cuando ejecutas model.score()?
+- Hace la prediccion de valores y los compara con los valores reales
+  usando métricas especificas para el tipo de modelo que se usa.  
 
 ¿Por qué LinearRegression no sirve para este problema de clasificación?
+- Porque La regresión hace predicciones de valores continuos, este modelo no clasifica. 
 
 ¿Qué diferencias observaste entre los modelos de clasificación?
+- Los modelos al trabajar de formas distintas para este conjunto de datos arrojaron valores de score diferentes
+  regresión: Los modelos con mejor puntaje fue el lineal y el bosque, el que menor puntaje tuvo fue el arbol. 
+  clasificación: A diferencia de la regresión, quien tuvo menor puntaje fue el Lineal, el bosque se vuelve aquí  el mejor y después k vecinos. 
 
 ¿Por qué el rendimiento sobre entrenamiento puede ser diferente al de prueba?
+- Porque en el entrenamiento se prueba el modelo y se ajustan sus parámetros internos varias veces. 
+  En la inferencía solo se prueba el modelo. 
 
 ¿Por qué KNN puede verse afectado por la escala de las variables?
+- Por la manera en que trabaja eeste modelo, al haber datos con diferentes escalas hace que las distancias de ciertos vecinos o sean
+  mas largas o cortas afectan el funcionamiento de este. 

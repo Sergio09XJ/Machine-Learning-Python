@@ -1,0 +1,21 @@
+
+1. ¿Por qué los modelos de ML necesitan datos numéricos?
+   - Porque su forma hacer los entrenamientos y  predicciones es a base de métodos matemáticos
+     y númericos.  
+2. ¿Qué diferencia existe entre StandardScaler y MinMaxScaler?
+   - StandardScaler transforma los datos para que tengan una media = a 0 y una desviación de 1. 
+     MinMaxScaler transforma los datos para que esten en un rango de 0 a 1. 
+3. ¿Por qué utilizar OneHotEncoder en lugar de asignar números directamente a las categorías?
+   - Porque los números se usan para cuando hay cierta jerarquia entre los datos, OneHotEncoder transforma los datos con 1s y 0s, sin orden especifico. 
+4. ¿Qué sucede cuando existen valores faltantes?
+   - Hay varias formas de manejar esto, como usar la media o la moda pero es importante evitar el data lekeage; el modelo manda error ya que solo permite valores
+     numéricos(la gran mayoría).
+5. ¿Qué función cumple ColumnTransformer?
+   - Se encarga del preprocesamiento de los datos, como eliminar NaNs, escalar datos o transformar datos categoricos a númericos, aplicando estos métodos a columnas en paralelo
+     y creando una matriz nueva de datos.  
+6. ¿Qué ventajas ofrece Pipeline?
+   - Mayor facilidad y simplicidad al usar modelo así como evitar errores al manipular datos(data lekeage) y un orden en toda la ejecución. 
+7. ¿Qué es Data Leakage y por qué debemos evitarlo?
+   - Es cuando datos de distintas fases(entrenamiento, test) se pasan a las otras fases haciendo que 
+     el modelo no pueda generalizar bien. Principalmente Separanda los datos  entre Train y test o con cross validation, siguiendo un orden al manipular los datos y el modelo y 
+     usar pipelines. 

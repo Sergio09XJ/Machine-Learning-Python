@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 
-def datasets():
+def tablaDatos():
  np.random.seed(42)
  n = 500
  data = {
@@ -31,16 +31,13 @@ def datasets():
  df.loc[np.random.choice(n, 15, replace=False), "servicio"] = np.nan
  return  pd.DataFrame(df)
 
-dataframe = datasets()
+dataframe = tablaDatos()
 print(dataframe)
 
 
 def valoresNaN(dataframe):
     return dataframe.isna().sum()
 
-print(valoresNaN(dataframe))
-print(f"\nColumnas númericas:  \n {dataframe.select_dtypes(include="number").columns}")
-print(f"\nColumnas no númericas:  \n {dataframe.select_dtypes(include="str").columns}")
 
 def featuresTargets(dataframe): 
     X = dataframe.drop(column="abandono")

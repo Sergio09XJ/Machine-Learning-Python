@@ -1,12 +1,12 @@
 from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestClassifier
 
-from datasets import 
-from preprocesamiento import valoresNumericosPipe, valoresCategoricosPipe, preprocesamientoFunc
+
+from preprocesamiento import valNumericosPipe, valoresCategoricosPipe, preprocesamientoFunc
 
 def modeloClasificador(): 
      
-     valNum = valoresNumericosPipe()
+     valNum = valNumericosPipe()
      valCat = valoresCategoricosPipe()
 
      return Pipeline([("preprocesamiento",  preprocesamientoFunc(valNum, valCat)),

@@ -1,4 +1,4 @@
-from datasets import tablaDatos, featuresTargets, trainTest
+
 
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -18,7 +18,7 @@ def valoresCategoricosPipe():
                    ])
 
 
-def preprocesamientofunc(valNumPipe, valCatPipe):
+def preprocesamientoFunc(valNumPipe, valCatPipe):
      columns_num = ['edad', 'ingresos', 'meses_cliente']
      columns_cat = ['tipo_contrato', 'servicio', 'metodo_pago']
 

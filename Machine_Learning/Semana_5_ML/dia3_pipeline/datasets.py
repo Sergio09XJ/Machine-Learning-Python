@@ -40,9 +40,11 @@ def valoresNaN(dataframe):
 
 
 def featuresTargets(dataframe): 
-    X = dataframe.drop(column="abandono")
+    X = dataframe.drop(columns=["abandono"])
     y = dataframe["abandono"]
     return X, y
+
+
 
 def trainTest(X, y):
     return train_test_split(X, y, random_state=42, stratify=y)

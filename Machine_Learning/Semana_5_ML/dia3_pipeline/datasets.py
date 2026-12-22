@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 
+
 def tablaDatos():
  np.random.seed(42)
  n = 500

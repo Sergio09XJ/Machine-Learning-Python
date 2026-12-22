@@ -10,7 +10,7 @@ import pandas as pd
 
 
 
-def tablaValuación(y_test, y_sombrero): 
+def tablaEvaluacion(y_test, y_pred): 
     
     acc = accuracy_score(y_test, y_pred)        
     prec = precision_score(y_test, y_pred)
@@ -18,7 +18,7 @@ def tablaValuación(y_test, y_sombrero):
     f1 = f1_score(y_test, y_pred)
     cm = confusion_matrix(y_test, y_pred)
 
-    tablaValuacion = pd.toDataframe([{
+    tablaValuacion = pd.DataFrame([{
             "Score" : acc, 
             "Precision" : prec, 
             "Recall" : rec, 

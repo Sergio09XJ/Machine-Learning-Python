@@ -1,0 +1,17 @@
+1. ¿Qué sucede internamente cuando ejecutas pipeline.fit()?
+- Se usan los pipeline para modificar los valores númericos así como los NaN usando ColumnTransformer y una vez los datos
+  limpios se llama a fit.
+  y le da valores a los Nan, para después entrenar al modelo con X y y train. 
+2. ¿Por qué primero separas los datos y después ajustas el Pipeline?
+-  Para tener los datos aislados del entrenamiento y después los del test evitando data lakeages.
+3. ¿Cómo se aplican las transformaciones a los datos de prueba?
+-  Se hace la transformación dos veces una en fit y otra en predict así se evita el data lekeage
+   pero las modificaciones que se hicieron a los parametros del modelo se aplican solo la primera vez, en entrenamiento.
+
+4. ¿Qué diferencia existe entre score() y classification_report()?
+- Score solo da un número del rendimiento del modelo al predecir, classification_report todo un reporte
+  del rendimiento del modelo incluyendo precision, recall, cantidad de ejemplos por clase así como accuracy.macrro y wighted. 
+5. ¿Por qué no debes utilizar los datos de prueba durante el entrenamiento?
+- Para evitar fuga de datos, el modelo entrena con los datos de prueba lo que hace que las estadisticas no sean correctas. 
+6. ¿Qué ventajas tiene integrar el preprocesamiento y el modelo en un solo Pipeline?
+- Permite todo el proceso en un flujo de datos ordenado evitando errores y agregando practicidad en el entrenamiento y las pruebas; esto también evita el data leakage

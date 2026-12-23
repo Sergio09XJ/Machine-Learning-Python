@@ -1,0 +1,6 @@
+1. ¿Qué modelo obtuvo el mayor Accuracy?
+2. ¿Qué modelo obtuvo el mayor F1-score?
+3. ¿Por qué un modelo puede tener Accuracy alto y Recall bajo?
+4. ¿Qué diferencia existe entre Precision y Recall?
+5. ¿Por qué Random Forest puede comportarse diferente a Decision Tree?
+6. ¿Qué modelo elegirías si fuera más importante detectar a los clientes que abandonarán el servicio? Justifica tu elección.

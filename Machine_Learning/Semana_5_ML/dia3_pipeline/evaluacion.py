@@ -25,6 +25,3 @@ def tablaEvaluacion(y_test, y_pred):
             "f1" : f1, 
     }])
     return tablaValuacion, cm
-
-
-

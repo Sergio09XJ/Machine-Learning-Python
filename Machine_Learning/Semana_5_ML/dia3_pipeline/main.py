@@ -22,3 +22,4 @@ print(f"\nEl score del Predicción es: \n {score}")
 tabla, matriz = tablaEvaluacion(y_test, y_sombrero)
 print(f"La tabla de evaluación es: \n {tabla} ")
 print(f"La matriz de confusión es: \n {matriz}")
+

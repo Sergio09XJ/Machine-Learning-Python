@@ -2,6 +2,7 @@
 from datasets import generar_dataset_abandono, targetsFeatures, Split
 from modelos import modeloLineal, modeloBosque, modeloArbolD, entrenamiento, prediccion
 from preprocesamiento import pipeNum, pipeCater
+from evaluacion import tablaEvaluacion
 
 pipeNum = pipeNum()
 pipeCater = pipeCater()
@@ -37,3 +38,6 @@ print(f"Con un score en prediccion Bosque de: \n {modeloBosque.score(X_test, y_t
 print(f"Con un score en entrenamiento Arbol de: \n {scoreA}")
 print(f"Con un score en prediccion Arbol de: \n {modeloArbolD.score(X_test, y_test)}")
 
+dataframe, cmL, cmB, cmA = tablaEvaluacion(y_test, y_somb_lineal, y_somb_bosque, y_somb_arbol)
+
+print(f"El dataframe con las metricas es: \n {dataframe}")

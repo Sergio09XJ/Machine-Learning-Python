@@ -1,6 +1,16 @@
 1. ¿Qué modelo obtuvo el mayor Accuracy?
+  - El bosque con 0.753.. respecto a los otros con con 0.73..
 2. ¿Qué modelo obtuvo el mayor F1-score?
+  - El bosque con 0.58 repescto a 0.54 de los otros dos. 
 3. ¿Por qué un modelo puede tener Accuracy alto y Recall bajo?
+  - Porque puede estar desbalanceadas las clases  del dataset lo que hace que se interprete como un accuracy alto pero al checar el Recall
+    Uno puede notar que tiene un alto nivel de FN
 4. ¿Qué diferencia existe entre Precision y Recall?
+  - Precision checa que tantos aciertos tiene cuando predice 1 
+    Recall checa que tanto de esos 1 son verdaderos. 
 5. ¿Por qué Random Forest puede comportarse diferente a Decision Tree?
+  - Porque El random forest es un conjunto de arboles que trabajan juntos en base a distintas predicciones con el mayor número de predicciones como ganador
+    Lo que le da mayor robustes para ciertos casos. 
 6. ¿Qué modelo elegirías si fuera más importante detectar a los clientes que abandonarán el servicio? Justifica tu elección.
+  - El bosque, porque primero salio mejor en las gráficas; El bosque es un conjunto de predicciones donde se elige el mayor número de predicciones iguales, lo que lo hace
+    mas robusto que un solo arbol; a diferencia de la clasificación lineal el bosque puede trabajar con datos no lineales y encontrar relaciones entre distintas features. 

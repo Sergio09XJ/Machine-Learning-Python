@@ -11,14 +11,16 @@ def pipeNum():
 
 def pipeCater():
     return Pipeline ([
-                        ("corrector", SimpleImputer(strategy="most_frecuent")),
+                        ("corrector", SimpleImputer(strategy="most_frequent")),
                         ("codificacion", OneHotEncoder(handle_unknown="ignore"))
                       ])
 
-def transformacion(): 
-    numericas   = ['edad', 'ingresos', 'meses_cliente', 'abandono']
+def transformacion(pipeNum, pipeCater): 
+    numericas   = ['edad', 'ingresos', 'meses_cliente']
     categoricas = ['tipo_contrato', 'servicio', 'metodo_pago']
     return ColumnTransformer ([
-                              ("pipeNum", pipeNum(), numericas),
-                              ("pipeCater", pipeCater(), categoricas)
+                              ("pipeNum", pipeNum, numericas),
+                              ("pipeCater", pipeCater, categoricas)
                               ])
+
+                    

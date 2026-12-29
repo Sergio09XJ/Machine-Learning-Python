@@ -34,3 +34,6 @@ def entrenamiento(modelo, X_train, y_train):
 
 def prediccion(modelo, X_test): 
     return modelo.predict(X_test) 
+
+
+    

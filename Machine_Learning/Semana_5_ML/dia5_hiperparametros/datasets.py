@@ -111,5 +111,7 @@ def valoresNum(dataframe):
 def valoresCat(dataframe):
     return dataframe.select_dtypes(exclude="number").columns
 
-print(valoresNum(generar_dataset_abandono()))
-print(valoresCat(generar_dataset_abandono()))
+
+if __name__ == "__main__":
+  print(valoresNum(generar_dataset_abandono()))
+  print(valoresCat(generar_dataset_abandono()))

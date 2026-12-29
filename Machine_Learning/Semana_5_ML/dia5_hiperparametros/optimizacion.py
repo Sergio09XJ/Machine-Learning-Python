@@ -12,3 +12,5 @@ def gridFunc(modelo_pipe, modelo_param, X_train, y_train, metricas):
  return grid.fit(X_train, y_train)
 
 
+
+    

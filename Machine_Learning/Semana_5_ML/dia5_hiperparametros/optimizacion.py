@@ -8,6 +8,7 @@ def gridFunc(modelo_pipe, modelo_param, X_train, y_train, metricas):
     cv=5,
     scoring=metricas,
     refit="f1",
+    return_train_score=True, 
  )
  return grid.fit(X_train, y_train)
 

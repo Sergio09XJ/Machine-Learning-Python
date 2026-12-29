@@ -1,19 +1,18 @@
 import pandas as pd
 
-def comparacionEntrenamientoV(gridVecinos):
-  df_resultadosV = pd.DataFrame(gridVecinos.cv_results_)
-  cols = ["params", "mean_test_accuracy", "mean_test_f1", "rank_test_f1"]
-  print(f"\nTabla de comparación Vecinos: {df_resultadosV[cols].sort_values("rank_test_f1")}\n")
-
-def comparacionEntrenamientoB(gridBosque):
-  df_resultadosB = pd.DataFrame(gridBosque.cv_results_)
-  cols = ["params", "mean_test_accuracy", "mean_test_f1", "rank_test_f1"]
-  print(f"\nTabla de comparación Bosque: {df_resultadosB[cols].sort_values("rank_test_f1")}\n")
-
-def comparacionEntrenamientoA(gridArbol):
-  df_resultadosA = pd.DataFrame(gridArbol.cv_results_)
-  cols = ["params", "mean_test_accuracy", "mean_test_f1", "rank_test_f1"]
-  print(f"\nTabla de comparación Arbol{df_resultadosA[cols].sort_values("rank_test_f1")}\n")
+pd.set_option("display.max_columns", None)   # todas las columnas
+pd.set_option("display.max_rows", None)      # todas las filas
+pd.set_option("display.max_colwidth", None)  # textos largos completos (útil para "params")
+pd.set_option("display.width", 1000)         # evita que las columnas salten a otra línea
 
 
-    
+def comparacionEntrenamiento(grid):
+  df_resultados = pd.DataFrame(grid.cv_results_)
+  cols = ["params",
+    "mean_train_accuracy",
+    "mean_test_accuracy",
+    "mean_train_f1",
+    "mean_test_f1",
+    "rank_test_f1",]
+  print(f"\nTabla de comparación Bosque: {df_resultados[cols].sort_values("rank_test_f1")}\n")
+  

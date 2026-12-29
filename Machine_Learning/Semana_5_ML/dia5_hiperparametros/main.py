@@ -3,7 +3,7 @@ from datasets import generar_dataset_abandono, targetsFeatures, Split
 from preprocesamiento import pipeNum, pipeCater
 from modelos import modeloVecinos, modeloBosque, modeloArbolD
 from optimizacion import gridFunc
-from evaluacion import comparacionEntrenamientoV, comparacionEntrenamientoB, comparacionEntrenamientoA
+from evaluacion import comparacionEntrenamiento
 import pandas as pd
 
 
@@ -43,6 +43,6 @@ if __name__ == "__main__":
 
 
 
-  comparacionEntrenamientoV(gridVecinos)
-  comparacionEntrenamientoB(gridBosque)
-  comparacionEntrenamientoA(gridArbol)
+  comparacionEntrenamiento(gridVecinos)
+  comparacionEntrenamiento(gridBosque)
+  comparacionEntrenamiento(gridArbol)

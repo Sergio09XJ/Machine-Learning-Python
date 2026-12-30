@@ -1,0 +1,8 @@
+1. ¿Qué información permite obtener el EDA antes de entrenar un modelo?
+2. ¿Qué diferencias encontraste entre las distribuciones de las clases?
+3. ¿Qué significa que dos variables estén altamente correlacionadas?
+4. ¿Por qué una correlación alta no implica causalidad?
+5. ¿Cómo identificas un outlier mediante el IQR?
+6. ¿Por qué no siempre es correcto eliminar los outliers?
+7. ¿Qué información aporta la matriz de confusión que no proporciona directamente el Accuracy?
+8. ¿Qué errores cometió tu modelo con mayor frecuencia?
